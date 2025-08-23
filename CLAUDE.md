@@ -13,13 +13,22 @@ This is a React + TypeScript + Vite application called "zetu" with a modern full
 - `npm run lint` - Run ESLint to check code quality
 - `npm run preview` - Preview production build locally
 
+## Required Quality Checks
+
+**IMPORTANT**: After completing any task or making code changes, you MUST run these commands to ensure code quality:
+
+1. `npm run build` - Verify TypeScript compilation and production build succeed
+2. `npm run lint` - Ensure all ESLint rules pass with no errors
+
+If either command fails, fix the issues before considering the task complete. Never leave the codebase in a broken state.
+
 ## Tech Stack
 
 - **Frontend Framework**: React 19 with TypeScript
 - **Build Tool**: Vite 7 with @vitejs/plugin-react and @tailwindcss/vite
 - **Styling**: Tailwind CSS (via Vite plugin)
 - **State Management**: Redux Toolkit with RTK Query for data fetching
-- **UI Components**: Radix UI for accessible primitives
+- **UI Components**: Individual Radix UI primitives (@radix-ui/react-*)
 - **Code Quality**: ESLint with TypeScript, React Hooks, and React Refresh plugins
 
 ## Architecture
@@ -36,10 +45,11 @@ This is a React + TypeScript + Vite application called "zetu" with a modern full
 - **Responsive Design**: Uses Tailwind's responsive utilities
 - **Component Styling**: Utility-first approach with Tailwind classes
 
-### Components
-- **Radix UI**: Accessible component primitives for buttons, dialogs, etc.
-- **TypeScript**: Full type safety throughout the component tree
-- **Hooks**: Uses Redux hooks (`useSelector`, `useDispatch`) and RTK Query hooks
+### Radix UI Components
+- **Individual Packages**: Install specific components as needed (e.g., @radix-ui/react-dialog)
+- **Proper Imports**: Use `import * as Dialog from '@radix-ui/react-dialog'` pattern
+- **Component Structure**: Follow Radix UI composition patterns (Root, Trigger, Content, etc.)
+- **Accessibility**: All components include ARIA support and keyboard navigation
 
 ## Key Files
 
@@ -55,5 +65,6 @@ This is a React + TypeScript + Vite application called "zetu" with a modern full
 - Use RTK Query for all API calls and data fetching
 - Create typed Redux slices with RTK's `createSlice`
 - Style components with Tailwind utility classes
-- Use Radix UI for accessible component primitives
+- Install only needed Radix UI components individually
 - Follow TypeScript strict mode conventions
+- Always run build and lint checks after making changes
